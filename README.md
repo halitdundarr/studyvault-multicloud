@@ -152,8 +152,18 @@ All services were selected for **free tiers** and **scale-to-zero** behavior (no
 | GitHub Container Registry (`ghcr.io`) | Public package | \$0.00 |
 | **Total Estimated Cost** | | **~\$0.01 / month (well under \$30 limit)** |
 
-### Actual Cost Screenshots
-> _[Add Azure Cost Management and GCP Billing screenshots here before final submission]_
+### Actual Cost Screenshots (Nov 20 – Dec 12, 2026)
+
+After running the complete multi-cloud environment for ~3 weeks, the actual combined cost across both providers is **under \$0.01** (well below the \$30 limit):
+
+- **Azure (`rg-studyvault-prod` in `eastus2`):** **< \$0.01** (Key Vault `< $0.01`, Log Analytics `$0.00`, Static Web Apps & Container Apps `$0.00`)
+- **GCP (`studyvault-cloud-2026` in `europe-west1`):** **₺0.00** (`₺0.03` Cloud Run Functions usage fully covered by free tier/credits; Cloud Storage `₺0.00`)
+
+#### Microsoft Azure — Cost Analysis
+![Azure Actual Cost](docs/azure.png)
+
+#### Google Cloud Platform — Billing Reports
+![GCP Actual Cost](docs/gcp.png)
 
 ---
 
