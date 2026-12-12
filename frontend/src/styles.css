@@ -306,8 +306,18 @@ select {
 .summary-box p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #334155;
+  white-space: pre-line;
+}
+
+.summary-box.error-box {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.summary-box.error-box p {
+  color: #991b1b;
 }
 
 .note-actions {

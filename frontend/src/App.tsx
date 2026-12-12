@@ -131,7 +131,7 @@ export function App() {
       });
 
       setUploadStep("2/3 Uploading directly to private GCP Cloud Storage...");
-      await uploadFileToSignedUrl(uploadUrl, file);
+      await uploadFileToSignedUrl(uploadUrl, file, contentType);
 
       trackEvent("upload_note", {
         course,
@@ -341,6 +341,12 @@ export function App() {
                           <span>Pages: {note.pageCount ?? "-"}</span>
                           <span>Words: {note.wordCount ?? "-"}</span>
                         </div>
+                        <p>{note.summary}</p>
+                      </div>
+                    )}
+
+                    {note.status === "error" && note.summary && (
+                      <div className="summary-box error-box">
                         <p>{note.summary}</p>
                       </div>
                     )}

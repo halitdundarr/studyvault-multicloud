@@ -24,7 +24,7 @@ const processedWebhookSchema = z.object({
   status: z.enum(["ready", "error"]),
   pageCount: z.number().int().nonnegative().nullable(),
   wordCount: z.number().int().nonnegative().nullable(),
-  summary: z.string().max(1000).nullable(),
+  summary: z.string().max(2500).nullable(),
 });
 
 function sanitizeFileName(name: string): string {

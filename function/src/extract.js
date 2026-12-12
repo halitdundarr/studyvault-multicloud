@@ -1,10 +1,11 @@
 import { extractText, getDocumentProxy } from "unpdf";
+import { buildExtractiveSummary, summarizeWithVertexAI } from "./summarize.js";
 
 /**
- * Extracts page count, word count, and a clean text preview summary
- * from a PDF or plain text buffer.
+ * Extracts page count, word count, and an AI-generated (Vertex AI Gemini)
+ * or smart extractive fallback summary from a PDF or plain text buffer.
  */
-export async function extractDocumentMetadata(buffer, contentType = "") {
+export async function extractDocumentMetadata(buffer, contentType = "", options = {}) {
   const isPdf =
     contentType.toLowerCase().includes("pdf") ||
     buffer.subarray(0, 4).toString("ascii") === "%PDF";
@@ -15,21 +16,32 @@ export async function extractDocumentMetadata(buffer, contentType = "") {
   if (isPdf) {
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
     pageCount = pdf.numPages;
-    const { text } = await extractText(pdf, { mergePages: true });
-    rawText = typeof text === "string" ? text : String(text ?? "");
+    const { text } = await extractText(pdf, { mergePages: false });
+    rawText = Array.isArray(text) ? text.join("\n\n") : String(text ?? "");
   } else {
     rawText = buffer.toString("utf8");
     pageCount = Math.max(1, Math.ceil(rawText.split(/\r?\n/).length / 45));
   }
 
-  const normalized = rawText.replace(/\s+/g, " ").trim();
-  const words = normalized ? normalized.split(" ").filter(Boolean) : [];
+  const normalizedForCount = rawText.replace(/\s+/g, " ").trim();
+  const words = normalizedForCount ? normalizedForCount.split(" ").filter(Boolean) : [];
   const wordCount = words.length;
 
-  const summary =
-    normalized.length > 280
-      ? `${normalized.slice(0, 277).trimEnd()}...`
-      : normalized || "No extractable text found in this document.";
+  const summarizer = options.summarizer ?? summarizeWithVertexAI;
+  let summary = null;
+
+  try {
+    summary = await summarizer({
+      text: rawText,
+      pdfBuffer: isPdf ? buffer : null,
+    });
+  } catch (err) {
+    console.warn("[extractDocumentMetadata] Vertex AI summarization failed, using extractive fallback:", err);
+  }
+
+  if (!summary) {
+    summary = buildExtractiveSummary(rawText);
+  }
 
   return { pageCount, wordCount, summary };
 }

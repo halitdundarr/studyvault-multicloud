@@ -11,6 +11,7 @@
   "dependencies": {
     "@google-cloud/functions-framework": "^3.4.5",
     "@google-cloud/storage": "^7.15.0",
+    "google-auth-library": "^11.4.0",
     "unpdf": "^0.12.1"
   }
 }

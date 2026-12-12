@@ -8,6 +8,7 @@ locals {
     "artifactregistry.googleapis.com",
     "secretmanager.googleapis.com",
     "pubsub.googleapis.com",
+    "aiplatform.googleapis.com",
   ]
 }
 
@@ -148,6 +149,12 @@ resource "google_project_iam_member" "function_run_invoker" {
   member  = "serviceAccount:${google_service_account.function_sa.email}"
 }
 
+resource "google_project_iam_member" "function_vertex_user" {
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = "serviceAccount:${google_service_account.function_sa.email}"
+}
+
 data "google_storage_project_service_account" "gcs_account" {}
 
 resource "google_project_iam_member" "gcs_pubsub_publisher" {
@@ -175,14 +182,17 @@ resource "google_cloudfunctions2_function" "process_note" {
   service_config {
     min_instance_count             = 0
     max_instance_count             = 2
-    available_memory               = "256M"
-    timeout_seconds                = 60
+    available_memory               = "512M"
+    timeout_seconds                = 120
     service_account_email          = google_service_account.function_sa.email
     ingress_settings               = "ALLOW_INTERNAL_ONLY"
     all_traffic_on_latest_revision = true
 
     environment_variables = {
       AZURE_API_URL = var.azure_api_url
+      GCP_PROJECT   = var.project_id
+      GCP_LOCATION  = var.region
+      VERTEX_MODEL  = "gemini-2.5-flash"
     }
 
     secret_environment_variables {
@@ -210,6 +220,7 @@ resource "google_cloudfunctions2_function" "process_note" {
     google_project_iam_member.gcs_pubsub_publisher,
     google_project_iam_member.function_event_receiver,
     google_project_iam_member.function_run_invoker,
+    google_project_iam_member.function_vertex_user,
     google_secret_manager_secret_iam_member.function_read_secret,
     google_secret_manager_secret_version.webhook_secret,
   ]

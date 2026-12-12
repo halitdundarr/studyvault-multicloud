@@ -63,11 +63,15 @@ export async function requestUploadUrl(
   });
 }
 
-export async function uploadFileToSignedUrl(uploadUrl: string, file: File) {
+export async function uploadFileToSignedUrl(
+  uploadUrl: string,
+  file: File,
+  contentType: "application/pdf" | "text/plain"
+) {
   const res = await fetch(uploadUrl, {
     method: "PUT",
     headers: {
-      "Content-Type": file.type || "application/pdf",
+      "Content-Type": contentType,
     },
     body: file,
   });
