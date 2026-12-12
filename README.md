@@ -160,10 +160,10 @@ After running the complete multi-cloud environment for ~3 weeks, the actual comb
 - **GCP (`studyvault-cloud-2026` in `europe-west1`):** **₺0.00** (`₺0.03` Cloud Run Functions usage fully covered by free tier/credits; Cloud Storage `₺0.00`)
 
 #### Microsoft Azure — Cost Analysis
-![Azure Actual Cost](docs/azure.png)
+![Azure Actual Cost](docs/cost-azure.png)
 
 #### Google Cloud Platform — Billing Reports
-![GCP Actual Cost](docs/gcp.png)
+![GCP Actual Cost](docs/cost-gcp.png)
 
 ---
 
