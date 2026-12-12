@@ -2,7 +2,7 @@
 
 **StudyVault** is a complete multi-cloud web application built on **Microsoft Azure** and **Google Cloud Platform (GCP)**. Students sign in with **Microsoft Entra ID**, upload PDF or plain-text lecture notes into a **private Google Cloud Storage** bucket via short-lived V4 Signed URLs, and a **GCP Cloud Run Function (2nd Gen)** automatically triggers on upload to extract page count, word count, and a text summary before calling back the **Azure Container Apps** API to update **Cloud Firestore**.
 
-> **Demo Video (≤ 10 min):** _[Add unlisted YouTube / Google Drive / OneDrive link here before submission]_
+> **Demo Video (≤ 10 min):** [Watch Demo on YouTube](https://youtu.be/k6GEXP8VrPM)
 
 ---
 
