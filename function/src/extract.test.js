@@ -99,15 +99,15 @@ test("summarizeWithVertexAI calls Vertex endpoint and cleans markdown output", a
   const summary = await summarizeWithVertexAI({
     text: "Cloud security principles include least privilege IAM and OIDC workload identity.",
     projectId: "test-project",
-    location: "europe-west1",
-    model: "gemini-2.5-flash",
+    location: "global",
+    model: "gemini-3-flash-preview",
     fetchImpl: mockFetch,
     getAccessToken: async () => "fake-gcp-token",
   });
 
   assert.equal(
     calledUrl,
-    "https://europe-west1-aiplatform.googleapis.com/v1/projects/test-project/locations/europe-west1/publishers/google/models/gemini-2.5-flash:generateContent"
+    "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/google/models/gemini-3-flash-preview:generateContent"
   );
   assert.ok(calledBody.contents[0].parts[0].text.includes("least privilege IAM"));
   assert.equal(

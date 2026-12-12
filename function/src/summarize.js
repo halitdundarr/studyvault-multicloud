@@ -182,8 +182,8 @@ export async function summarizeWithVertexAI({
   text = "",
   pdfBuffer = null,
   projectId = process.env.GCP_PROJECT || process.env.GOOGLE_CLOUD_PROJECT || "",
-  location = process.env.GCP_LOCATION || "europe-west1",
-  model = process.env.VERTEX_MODEL || "gemini-2.5-flash",
+  location = process.env.VERTEX_LOCATION || process.env.GCP_LOCATION || "global",
+  model = process.env.VERTEX_MODEL || "gemini-3-flash-preview",
   fetchImpl = fetch,
   getAccessToken,
 } = {}) {
@@ -226,7 +226,12 @@ export async function summarizeWithVertexAI({
         },
       ];
 
-  const endpoint = `https://${location}-aiplatform.googleapis.com/v1/projects/${encodeURIComponent(
+  const apiHost =
+    location === "global"
+      ? "aiplatform.googleapis.com"
+      : `${location}-aiplatform.googleapis.com`;
+
+  const endpoint = `https://${apiHost}/v1/projects/${encodeURIComponent(
     projectId
   )}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(
     model
@@ -242,7 +247,7 @@ export async function summarizeWithVertexAI({
       contents: [{ role: "user", parts }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 512,
+        maxOutputTokens: 1024,
       },
     }),
     signal: AbortSignal.timeout(25000),
@@ -255,7 +260,8 @@ export async function summarizeWithVertexAI({
 
   const payload = await response.json();
   const candidateText = payload?.candidates?.[0]?.content?.parts
-    ?.map((p) => p.text ?? "")
+    ?.filter((p) => !p.thought)
+    .map((p) => p.text ?? "")
     .join("")
     .trim();
 

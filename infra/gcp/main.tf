@@ -189,10 +189,11 @@ resource "google_cloudfunctions2_function" "process_note" {
     all_traffic_on_latest_revision = true
 
     environment_variables = {
-      AZURE_API_URL = var.azure_api_url
-      GCP_PROJECT   = var.project_id
-      GCP_LOCATION  = var.region
-      VERTEX_MODEL  = "gemini-2.5-flash"
+      AZURE_API_URL   = var.azure_api_url
+      GCP_PROJECT     = var.project_id
+      GCP_LOCATION    = var.region
+      VERTEX_LOCATION = "global"
+      VERTEX_MODEL    = "gemini-3-flash-preview"
     }
 
     secret_environment_variables {
